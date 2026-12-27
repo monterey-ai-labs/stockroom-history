@@ -1,6 +1,6 @@
-# Three stock screens vs. the S&P 500 over 20 years
+# Three stock screens over 20 years
 
-Buying companies whose cash grew faster than receivables beat the S&P 500 in 45 of 61 rolling five-year periods. But its one-year win rate fell from 28 of 33 in 2011–19 to 8 of 24 since. Compare all three screens, test missing sale prices and see why Fortinet, CVR Energy and AXT qualified for all three in December. Early coverage is thin and price returns exclude dividends.
+Companies growing cash faster than receivables beat the S&P 500 in 45 of 61 five-year periods. Compare all three rules and see the December picks. Dividends are excluded and early coverage is thin.
 
 ## What changed over 20 years
 

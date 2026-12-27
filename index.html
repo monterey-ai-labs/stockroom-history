@@ -8,6 +8,9 @@
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
+ <div id="snapshot">Loading the backtest…</div>
+ <script src="./card.js"></script>
+ <details id="tools"><summary>Research tools and all holdings</summary>
 <header>
   <nav>
     <strong><svg width="26" height="24" viewBox="0 0 26 24" fill="#97e1b0" aria-hidden="true"><path d="M1 23V13l6-4v14zm9 0V8l6-4v19zm9 0V3l6-3v23z"/></svg>Stockroom <span>/</span> <small>Long view</small></strong>
@@ -31,11 +34,6 @@
       </div>
     </div>
     <div class="chartGrid">
-      <div class="figure">
-        <div id="keys"></div>
-        <div id="chart" role="group" tabindex="0" aria-label="Quarterly wealth chart. Use the left and right arrow keys to inspect a date. Press Escape to reset."></div>
-        <div class="caption" id="caption"></div>
-      </div>
       <aside>
         <div class="kicker">Rolling periods</div>
         <h2>How often did it win?</h2>
@@ -78,6 +76,7 @@
   </details>
   <footer>Stockroom · Estimates from public filings · Historical results only</footer>
 </main>
+</details>
 <dialog id="method">
   <div class="bar"><h2>How to read these graphs</h2><button class="outline" id="close">Close</button></div>
   <h3>One test with three kinds of coverage</h3>
