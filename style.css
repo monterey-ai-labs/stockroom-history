@@ -1,0 +1,753 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  --ink: #102f2c;
+  --muted: #556c66;
+  --light: #f5f6f1;
+  --dark: #103732;
+  --rule: #dce4dd;
+  --green: #057551;
+  --positive: #11825c;
+  --negative: #bc5736;
+  background: var(--light);
+  color: var(--ink);
+  font:
+    14px/1.45 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Arial,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+body,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+button,
+a,
+summary,
+select,
+input[type='checkbox'] {
+  cursor: pointer;
+}
+button {
+  border: 0;
+  background: none;
+  font-weight: 600;
+  padding: 0;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid #ce7c26;
+  outline-offset: 3px;
+}
+header {
+  background: var(--dark);
+  color: white;
+}
+main,
+nav {
+  width: min(1180px, 92%);
+  margin: auto;
+}
+nav,
+nav strong,
+nav div,
+.intro,
+.bar,
+.group,
+.caption,
+.foot,
+.tools,
+#pager,
+.stress,
+.row,
+.key strong,
+.winName,
+.outline {
+  display: flex;
+  align-items: center;
+}
+nav,
+.intro,
+.bar,
+.caption,
+.foot,
+#pager,
+.winName {
+  justify-content: space-between;
+}
+nav {
+  height: 59px;
+}
+nav strong {
+  font-size: 20px;
+  letter-spacing: -0.8px;
+  gap: 10px;
+}
+nav strong span {
+  opacity: 0.4;
+  margin: 0 6px;
+}
+nav small {
+  font-weight: 500;
+  letter-spacing: 0;
+  font-size: 16px;
+  color: #c0d8cd;
+}
+nav div {
+  gap: 24px;
+  font-weight: 550;
+}
+nav button {
+  border: 1px solid #54736c;
+  padding: 5px 12px;
+  border-radius: 7px;
+}
+nav button:hover,
+nav a:hover {
+  color: #97e1b0;
+}
+.intro {
+  gap: 16px;
+  margin: 27px 0 23px;
+}
+h1 {
+  font:
+    normal clamp(29px, 3.47vw, 48px)/1.12 Georgia,
+    serif;
+  letter-spacing: -0.047em;
+  margin-bottom: 9px;
+}
+p,
+#span,
+.caption,
+.foot,
+#example,
+#ruleNote,
+#pager {
+  color: var(--muted);
+}
+h2 {
+  font-size: 21px;
+  line-height: 1.25;
+  letter-spacing: -0.68px;
+}
+h3 {
+  font-size: 17px;
+  margin: 20px 0 6px;
+}
+.bar {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.bar > div h2 {
+  display: inline-block;
+  margin-right: 12px;
+}
+#span {
+  font-size: 13px;
+  white-space: nowrap;
+}
+.group {
+  background: #eff2ec;
+  border-radius: 8px;
+  padding: 4px;
+  gap: 1px;
+  white-space: nowrap;
+}
+#ranges {
+  border: 1px solid var(--rule);
+  background: #e9ede7;
+}
+.group button {
+  color: #546963;
+  font-size: 13px;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+.group button:hover {
+  background: #fafcf9;
+}
+.group button[aria-pressed='true'] {
+  color: var(--dark);
+  background: white;
+  box-shadow: 0 1px 4px #13362d1f;
+}
+#ranges button[aria-pressed='true'],
+#filter button[aria-pressed='true'] {
+  background: var(--dark);
+  color: white;
+}
+.card,
+dialog {
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  background: white;
+  padding: 23px 26px;
+  margin: 0 0 17px;
+  overflow: hidden;
+  color: inherit;
+}
+.chartGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 285px;
+  gap: 25px;
+  margin: 19px 0 13px;
+}
+.figure {
+  min-width: 0;
+}
+#keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.key {
+  text-align: left;
+  display: block;
+  border-radius: 7px;
+}
+.key strong,
+.row {
+  font-weight: 550;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.dot {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--tone);
+}
+.key b {
+  font-size: clamp(21px, 2.1vw, 30px);
+  letter-spacing: -1px;
+  line-height: 1.35;
+  color: var(--tone);
+}
+.key:hover strong {
+  text-decoration: underline;
+}
+.key.dim {
+  opacity: 0.35;
+}
+#chart,
+#spread {
+  display: block;
+  position: relative;
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+#chart {
+  height: 273px;
+  margin: 8px 0 1px;
+}
+#spread {
+  height: 167px;
+  margin: 14px 0 5px;
+}
+#chart svg,
+#spread svg {
+  display: block;
+  overflow: visible;
+  font:
+    11px -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  fill: #506760;
+}
+.caption,
+.foot,
+#example,
+.stress,
+#rollingNote,
+#breadth,
+#pager,
+#ruleNote {
+  font-size: 13px;
+}
+.caption,
+.foot {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.caption span {
+  font-weight: 500;
+  color: var(--ink);
+}
+.foot {
+  border-top: 1px solid var(--rule);
+  padding-top: 14px;
+}
+.stress {
+  gap: 6px;
+  color: var(--muted);
+}
+input[type='checkbox'] {
+  accent-color: var(--green);
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+aside {
+  padding: 20px 21px;
+  background: #f6f8f3;
+  border: 1px solid #e4e9e1;
+  border-radius: 12px;
+}
+.kicker {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+  color: #54716a;
+  margin-bottom: 5px;
+}
+#horizons {
+  margin: 13px 0 19px;
+  background: #e8ede6;
+}
+#horizons button {
+  flex: 1;
+  padding: 5px 6px;
+}
+#horizons button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.win {
+  margin-bottom: 16px;
+}
+.winName {
+  font-weight: 550;
+  font-size: 13px;
+  gap: 4px;
+}
+.winName b {
+  font-size: 16px;
+  letter-spacing: -0.3px;
+}
+.winName small {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 12px;
+}
+.track {
+  background: #dfe6de;
+  border-radius: 5px;
+  height: 9px;
+  overflow: hidden;
+  position: relative;
+  margin-top: 5px;
+}
+.track:after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  height: 100%;
+  width: 2px;
+  background: #fff;
+}
+.track i {
+  height: 100%;
+  display: block;
+  background: var(--tone);
+  border-radius: 5px;
+}
+#spreadIntro,
+#asof,
+#breadth,
+#ruleNote {
+  margin-top: 9px;
+}
+#example {
+  padding: 8px 10px;
+  text-align: center;
+  background: #f6f8f4;
+  border-radius: 6px;
+  min-height: 34px;
+}
+.scroll {
+  overflow: auto;
+  margin-top: 16px;
+}
+table {
+  border-collapse: collapse;
+  text-align: right;
+  width: 100%;
+  white-space: nowrap;
+}
+td,
+th {
+  padding: 11px 12px;
+  border-bottom: 1px solid #e9ede7;
+}
+th {
+  font-size: 12px;
+  font-weight: 550;
+  color: #506963;
+  background: #f6f8f4;
+}
+td:first-child,
+th:first-child {
+  text-align: left;
+}
+td .row {
+  color: var(--ink);
+  font-size: 14px;
+}
+.pos {
+  color: var(--green);
+}
+.neg {
+  color: #a3482c;
+}
+.outline,
+select,
+input[type='search'] {
+  border: 1px solid #cddad1;
+  border-radius: 8px;
+  background: white;
+  padding: 9px 13px;
+}
+.outline:hover {
+  background: #edf4ed;
+}
+.tools {
+  margin-top: 18px;
+}
+.tools label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#pickTable td:first-child {
+  white-space: normal;
+  min-width: 190px;
+}
+.symbol {
+  font-weight: 650;
+  display: inline-block;
+  min-width: 70px;
+}
+#pickTable td small {
+  color: var(--muted);
+  font-size: 13px;
+}
+.badge {
+  font-weight: 600;
+  display: inline-block;
+  font-size: 12px;
+  border-radius: 5px;
+  padding: 3px 7px;
+  color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 9%, white);
+  margin-left: 3px;
+}
+#pager {
+  margin-top: 14px;
+  gap: 10px;
+}
+#pager div {
+  display: flex;
+  gap: 10px;
+}
+#pager button {
+  padding: 6px 10px;
+}
+#pager button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+details summary {
+  font-weight: 600;
+  font-size: 17px;
+}
+#positions {
+  max-height: 470px;
+  overflow: auto;
+  margin-top: 16px;
+}
+#positions .scroll {
+  margin: 0;
+}
+footer {
+  padding: 5px 0 30px;
+  font-size: 13px;
+  color: #627770;
+}
+dialog {
+  margin: auto;
+  overflow: auto;
+  width: min(94%, 620px);
+  max-height: 88dvh;
+  padding: 25px 28px;
+}
+dialog::backdrop {
+  background: #0e28278a;
+}
+dialog p {
+  margin: 8px 0;
+  line-height: 1.6;
+}
+@media (max-width: 1060px) {
+  .intro {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .chartGrid {
+    grid-template-columns: minmax(0, 1fr) 252px;
+    gap: 16px;
+  }
+  .card {
+    padding: 20px;
+  }
+  aside {
+    padding: 17px 14px;
+  }
+  .key strong {
+    font-size: 12px;
+  }
+}
+@media (max-width: 850px) {
+  .chartGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #wins {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+  }
+  #horizons {
+    max-width: 340px;
+  }
+  .winName {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 620px) {
+  main,
+  nav {
+    width: 94%;
+  }
+  nav {
+    height: 52px;
+    padding: 0 3px;
+  }
+  nav strong {
+    font-size: 17px;
+    gap: 6px;
+  }
+  nav strong span,
+  nav strong small {
+    display: none;
+  }
+  nav div {
+    gap: 13px;
+    font-size: 12px;
+  }
+  .intro {
+    margin: 22px 4px 16px;
+    gap: 13px;
+  }
+  h1 {
+    font-size: 32px;
+  }
+  h2 {
+    font-size: 19px;
+  }
+  .card {
+    padding: 16px 14px;
+    border-radius: 12px;
+  }
+  .bar {
+    align-items: flex-start;
+  }
+  #span {
+    display: block;
+    margin-top: 3px;
+  }
+  .chartGrid {
+    margin-top: 16px;
+  }
+  #keys {
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+  .key b {
+    font-size: 23px;
+  }
+  #chart {
+    height: 226px;
+  }
+  .caption,
+  .foot {
+    font-size: 12px;
+    gap: 4px;
+  }
+  #wins {
+    display: block;
+  }
+  #horizons,
+  #ranges,
+  #series {
+    width: 100%;
+  }
+  .group button {
+    flex: 1;
+    padding: 6px 7px;
+    font-size: 12px;
+  }
+  #ranges {
+    max-width: 410px;
+  }
+  .group {
+    max-width: 100%;
+    white-space: normal;
+  }
+  #filter {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+  .tools input {
+    width: 100%;
+  }
+  #download {
+    font-size: 12px;
+    padding: 7px 9px;
+  }
+  .bar > div h2 {
+    margin-right: 0;
+  }
+  #spreadIntro,
+  #asof,
+  #example {
+    font-size: 13px;
+  }
+  #pickTable td:first-child {
+    min-width: 148px;
+  }
+  #pickTable td small {
+    display: block;
+  }
+  td,
+  th {
+    padding: 9px;
+  }
+  dialog {
+    padding: 18px;
+  }
+}
+#calendarText {
+  margin-top: 8px;
+}
+#calendar table {
+  border-spacing: 3px;
+  border-collapse: separate;
+  font-size: 13px;
+  table-layout: fixed;
+  min-width: 800px;
+}
+#calendar table + table {
+  margin-top: 14px;
+}
+#calendar td,
+#calendar th {
+  text-align: center;
+  border: 0;
+  border-radius: 4px;
+  padding: 9px 4px;
+}
+#calendar th {
+  background: white;
+}
+#calendar th:first-child {
+  text-align: left;
+  width: 101px;
+  position: sticky;
+  left: 0;
+}
+.ahead {
+  background: #dcf1e4;
+  color: #115d42;
+}
+.behind {
+  background: #f8e6da;
+  color: #863a27;
+}
+.neutral {
+  background: #e9eff2;
+  color: #233e58;
+}
+#ranges {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+#ranges button {
+  padding: 5px 12px;
+}
+@media (max-width: 1060px) {
+  #ranges {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 620px) {
+  #ranges {
+    display: grid;
+  }
+}
+.switches {
+  display: flex;
+  gap: 8px 18px;
+  flex-wrap: wrap;
+}
+.sensitivity {
+  border-top: 1px solid var(--rule);
+  margin-top: 22px;
+}
+#risk table {
+  border-spacing: 3px;
+  border-collapse: separate;
+}
+#risk td,
+#risk th {
+  border: 0;
+  border-radius: 4px;
+  padding: 8px 11px;
+  text-align: right;
+}
+#risk th:first-child {
+  text-align: left;
+  position: sticky;
+  left: 0;
+  background: #f8faf6;
+}
+@media (max-width: 620px) {
+  #risk td,
+  #risk th {
+    padding: 8px 6px;
+    font-size: 12px;
+  }
+}
