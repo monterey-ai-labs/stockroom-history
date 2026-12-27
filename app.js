@@ -19,7 +19,8 @@ const fmt = (v, dp = 1) =>
       : (v > 1e-10 ? '+' : '') + (100 * v).toFixed(dp) + '%'
 const signed = (v) => '<span class="' + (v > 0 ? 'pos' : 'neg') + '">' + fmt(v) + '</span>'
 const pp = (v) => (v > 0 ? '+' : '') + (100 * v).toFixed(1) + ' pp'
-const stamp = (d) => ['', 'Mar', 'Jun', 'Sep', 'Dec'][Number(d.slice(5, 7)) / 3] + ' ' + d.slice(0, 4)
+const stamp = (d) =>
+  ['', 'Mar', 'Jun', 'Sep', 'Dec'][Number(d.slice(5, 7)) / 3] + ' ' + d.slice(0, 4)
 const label = (j) =>
   '<span class="row"><i class="dot" style="--tone:' + colors[j] + '"></i>' + names[j] + '</span>'
 const { quarters, stocks, start } = sample
@@ -40,9 +41,8 @@ let range = 0,
   values = [],
   timeline = [],
   rolling = [],
-  hover = null,
   inspecting = null
-const hidden = new Set()
+
 function controls(id, options, current, change) {
   const el = $(id)
   el.replaceChildren()
@@ -53,7 +53,8 @@ function controls(id, options, current, change) {
     btn.disabled = !!disabled
     btn.onclick = () => {
       change(key)
-      if (!btn.isConnected) $(id).querySelector('[aria-pressed=true]')?.focus({ preventScroll: true })
+      if (!btn.isConnected)
+        $(id).querySelector('[aria-pressed=true]')?.focus({ preventScroll: true })
     }
     el.append(btn)
   }
@@ -65,7 +66,7 @@ function refresh() {
   values = path(selected, $('stress').checked ? -0.3 : 0, floor)
   timeline = dates.slice(a, b + 1)
   if (period > selected.length) period = 4
-  hover = null
+
   inspecting = null
   rolling = windows(values, period)
   controls(
@@ -240,76 +241,62 @@ function stepSize(x) {
   return [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].find((v) => v * p >= x) * p
 }
 function drawChart() {
-  const ix = hover ?? values.length - 1
-  const shown = names.map((_, i) => i).filter((i) => !hidden.has(i))
-  const max = Math.max(...values.flatMap((r) => shown.map((i) => r[i])))
-  const step = stepSize(max / 5),
-    ticks = Math.ceil(max / step)
-  const g = grid('chart', 0, step * ticks, selected.length, 0)
-  if (range === 0 || range === 3) {
-    g.items.push(
-      '<rect x="' +
-        g.left +
-        '" y="' +
-        g.top +
-        '" width="' +
-        (g.x(17) - g.left) +
-        '" height="' +
-        (g.bottom - g.top) +
-        '" fill="#f8f4e9"/>',
-    )
-    if (g.right > 430) g.text(g.left + 8, 27, 'Small sample', 'start')
-  }
-  for (let t = 0; t <= ticks; t++) g.mark(t * step, '$' + Number((t * step * 10).toFixed(2)) + 'k')
-  g.axis(timeline)
-  if (hover !== null)
-    g.line(g.x(ix), g.top, g.x(ix), g.bottom, 'stroke="#889b96" stroke-dasharray="3 3"')
-  for (const j of [...shown].reverse()) {
-    const pts = values.map((r, i) => g.x(i) + ',' + g.y(r[j])).join(' ')
-    g.items.push(
-      '<polyline points="' +
-        pts +
-        '" fill="none" stroke="' +
-        colors[j] +
-        '" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6" ' +
-        (j === 3 ? 'stroke-dasharray="6 5"' : '') +
-        '/>',
-    )
-    g.items.push(
-      '<circle cx="' +
-        g.x(ix) +
-        '" cy="' +
-        g.y(values[ix][j]) +
-        '" r="4.4" fill="' +
-        colors[j] +
-        '" stroke="white" stroke-width="1.4"/>',
-    )
-  }
-  g.show()
-  $('caption').innerHTML =
-    '<span>' +
-    stamp(timeline[ix]) +
-    '</span> Tap a label to hide its line. Explore the chart by quarter.'
-  if (!$('keys').childElementCount)
-    names.forEach((n, j) => {
-      const btn = document.createElement('button')
-      btn.style.setProperty('--tone', colors[j])
-      btn.className = 'key'
-      btn.innerHTML = '<strong><i class="dot"></i>' + short[j] + '</strong><b></b>'
-      btn.onclick = () => {
-        if (hidden.has(j)) hidden.delete(j)
-        else if (hidden.size < 3) hidden.add(j)
-        drawChart()
-      }
-      $('keys').append(btn)
-    })
-  ;[...$('keys').children].forEach((btn, j) => {
-    btn.classList.toggle('dim', hidden.has(j))
-    btn.setAttribute('aria-pressed', !hidden.has(j))
-    btn.lastChild.textContent = money(values[ix][j])
+  const { show, table, periods, tools } = StockChart
+  const rows = values.map((v) => [v[series], v[3]])
+  const qualifying = stocks.filter((x) => x.rules.includes(series))
+  const picks =
+    '<p>' +
+    definitions[series] +
+    ' All companies must be worth over $1 billion. December selections are outside the chart period.</p><p>' +
+    qualifying.map((x) => escapeText(x.ticker)).join(', ') +
+    '</p><p>Fortinet, CVR Energy and AXT passed all three rules. Search all the names in the research tools.</p>'
+  const switches =
+    ($('stress').checked ? ' Missing exits lose 30%.' : '') +
+    (floorActive() ? ' Use the index below five matches.' : '')
+  show({
+    idea: series,
+    ideas: names.slice(0, 3).map((t, i) => [i, t]),
+    choose: (i) => {
+      series = +i
+      refresh()
+    },
+    period: range,
+    periods: ranges.map(([t], i) => [i, t]),
+    setPeriod: (i) => {
+      range = +i
+      refresh()
+    },
+    sub: [
+      'Buy companies adding inventory while cash and share prices rise.',
+      'Buy companies building a large cash reserve.',
+      'Buy companies whose cash grows faster than customer IOUs.',
+    ][series],
+    labels: [short[series], 'S&P 500'],
+    rows,
+    dates: timeline,
+    freq: 4,
+    note:
+      'Price returns after costs, excluding dividends. Early data is sparse and some exits are missing.' +
+      switches,
+    actions: [
+      ['Dec 2026 picks', picks],
+      [
+        'Win rates',
+        periods(rows, 4, 'the S&P 500') +
+          table(
+            ['Screen', 'From $10,000'],
+            names.map((n, i) => [n, money(values.at(-1)[i])]),
+          ),
+      ],
+      ['How it works', () => $('method').showModal()],
+    ],
   })
 }
+function floorActive() {
+  return $('thin').checked
+}
 function drawSpread() {
+  if (!$('spread').clientWidth) return
   const ix = inspecting ?? rolling.length - 1
   const gaps = rolling.map((r) => r.gaps[series])
   const step = stepSize(Math.max(0.001, ...gaps.map(Math.abs)) / 2.7)
@@ -355,22 +342,17 @@ function drawSpread() {
     pp(r.gaps[series]) +
     '</b>'
 }
-function interactions(id, isBar) {
+function interactions(id) {
   const el = $(id)
-  const last = () => (isBar ? rolling.length - 1 : values.length - 1)
+  const last = () => rolling.length - 1
   const move = (k) => {
     const n = k == null ? null : Math.min(last(), Math.max(0, k))
-    if (isBar) {
-      inspecting = n
-      drawSpread()
-    } else {
-      hover = n
-      drawChart()
-    }
+    inspecting = n
+    drawSpread()
   }
   const pointer = (e) => {
     const fraction = (e.clientX - el.getBoundingClientRect().left - 48) / (el.clientWidth - 60)
-    move(isBar ? Math.floor(fraction * (last() + 1)) : Math.round(fraction * last()))
+    move(Math.floor(fraction * (last() + 1)))
   }
   el.addEventListener('pointerdown', pointer)
   el.addEventListener('pointermove', pointer)
@@ -381,7 +363,7 @@ function interactions(id, isBar) {
     if (e.key === 'Escape') move(null)
     if (['ArrowLeft', 'ArrowRight'].includes(e.key)) {
       e.preventDefault()
-      move(((isBar ? inspecting : hover) ?? last()) + (e.key === 'ArrowRight' ? 1 : -1))
+      move((inspecting ?? last()) + (e.key === 'ArrowRight' ? 1 : -1))
     }
   })
 }
@@ -561,15 +543,14 @@ $('download').onclick = download
 $('period').replaceChildren(...quarters.map((q, i) => new Option(stamp(q.end), i)).reverse())
 $('portfolio').replaceChildren(...names.slice(0, 3).map((n, i) => new Option(n, i)))
 $('period').onchange = $('portfolio').onchange = holdings
-interactions('chart', false)
-interactions('spread', true)
+
+interactions('spread')
 refresh()
 showPicks()
 holdings()
 new ResizeObserver(() => {
-  drawChart()
   drawSpread()
-}).observe($('chart'))
+}).observe($('spread'))
 
 function calendarYears() {
   const years = windows(values, 4).filter((r) => timeline[r.end].endsWith('12-31'))
